@@ -1,153 +1,254 @@
 \documentclass[11pt]{article}
 \usepackage[T1]{fontenc}
 \usepackage{lmodern}
-\usepackage[margin=0.9in]{geometry}
+\usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb,amsthm,booktabs}
 \usepackage[hidelinks]{hyperref}
 \newtheorem{theorem}{Theorem}
-\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{corollary}[theorem]{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}[theorem]{Remark}
 \newcommand{\Sym}{\mathrm{Sym}}
 \newcommand{\one}{\mathbf 1}
-\title{Strongly regular graphs with parameters $(1275,546,281,198)$\\ and $(1081,594,359,286)$ do not exist}
+\title{Strongly regular graphs meeting the bound $n\le f(f+1)/2$}
 \author{Dylan Plummer}
-\date{19 November 2026}
+\date{23 November 2026}
 \begin{document}
 \maketitle
 
-\begin{theorem}
-There is no strongly regular graph with parameters
-\[(1275,546,281,198)\qquad\text{or}\qquad(1081,594,359,286).\]
-Hence there is none with the complementary parameters $(1275,728,379,464)$ or $(1081,486,177,252)$.
-\end{theorem}
-
-\section{Background: eigenvalues and the spherical embedding}
-
-A graph $\Gamma$ on $n$ vertices is \emph{strongly regular} with parameters $(n,k,\lambda,\mu)$ if every vertex has
-$k$ neighbors, every two adjacent vertices have $\lambda$ common neighbors, and every two non-adjacent vertices have
-$\mu$ common neighbors. In terms of the adjacency matrix $A$ and the all-ones matrix $J$, this says
-\[ A\one=k\one,\qquad A^2=kI+\lambda A+\mu(J-I-A), \]
-since $(A^2)_{xy}$ counts the common neighbors of $x$ and $y$. On vectors orthogonal to $\one$, $J$ acts as $0$, so
-every eigenvalue $\theta$ of $A$ other than $k$ satisfies $\theta^2=(\lambda-\mu)\theta+(k-\mu)$. Thus $A$ has exactly
-two further eigenvalues $r>0>s$~\cite[\S1.1.4]{BvM}, and $\mathbb R^n$ splits orthogonally into $\langle\one\rangle$ and
-the eigenspaces $V_r$ and $V_s$. Let $d=\dim V_r$. For our graphs these data are
+\begin{abstract}
+Let $\Gamma$ be a primitive strongly regular graph on $n$ vertices with an eigenvalue $\theta$ of multiplicity
+$f$. If the Krein parameters $q^r_{\theta\theta}$ and $q^s_{\theta\theta}$ are both nonzero, then
+$n\le f(f+1)/2$ (Neumaier). We show that equality forces the $4$-vertex condition, unless the vertex vectors
+span equiangular lines, and we give the two constants explicitly in terms of the parameters. Their
+integrality is a feasibility condition for every parameter set meeting the bound. It rules out the infinite
+family
 \[
-\begin{array}{lccc}
-(n,k,\lambda,\mu)&r&s&d\\\hline
-(1275,546,281,198)&87&-4&50\\
-(1081,594,359,286)&77&-4&46
-\end{array}
+\bigl((2t^2+2t-1)(4t^2+4t-1),\ 2t^3(2t+3),\ t(2t^3+t^2-2t+2),\ t^2(t+1)(2t+1)\bigr),\qquad t\ge3,
 \]
-and in both cases $n=\tfrac12 d(d+1)$. The proof uses only this coincidence.
+whose first members are $(1081,486,177,252)$ and $(3081,1408,552,720)$ (the case $t=2$ is the graph on the
+$253$ blocks of $S(4,7,23)$). It also rules out $(1275,546,281,198)$, and it gives short proofs for
+$(351,140,73,44)$ and $(703,182,81,35)$, excluded earlier by Liao and Yu. Of the $270$ non-triangular,
+non-equiangular parameter sets meeting the bound with $f\le1750$, it excludes $240$.
+\end{abstract}
 
-\paragraph{The embedding.}
-Let $E$ be the orthogonal projection of $\mathbb R^n$ onto $V_r$. It is symmetric, $E^2=E$, its rank is $d$, and it
-commutes with $A$. Write $E=P^{\mathsf T}P$ with $P$ a $d\times n$ matrix whose rows form an orthonormal basis of $V_r$,
-and let $p_x\in\mathbb R^d$ be the column of $P$ belonging to vertex $x$, scaled by $\sqrt{n/d}$. Then
-$\langle p_x,p_y\rangle=(n/d)E_{xy}$. These inner products depend only on whether $x=y$, $x\sim y$ or $x\not\sim y$, since
-\[ E=\frac{1}{r-s}\Bigl(A-sI-\frac{k-s}{n}J\Bigr) \]
-(check this on $\one$, $V_r$ and $V_s$). Hence $G=(\langle p_x,p_y\rangle)$ has the form $G=I+b A+a(J-I-A)$, with
-\[ b=\frac rk,\qquad a=-\frac{r+1}{n-k-1}. \]
-Here $G_{xx}=1$ because $\operatorname{tr}E=d$ and all diagonal entries of $E$ are equal. The value of $b$ follows from
-$AG=rG$ at a diagonal entry, and the value of $a$ from $G\one=0$. Thus the $p_x$ are $n$ unit vectors in $\mathbb R^d$,
-with inner product $b$ for adjacent and $a$ for non-adjacent vertices~\cite[\S1.3.5]{BvM}, \cite{DGS}. Moreover
-$G^2=(n/d)G$, because $E^2=E$.
+\section{The bound and its equality case}
 
-\section{The vertex projectors form a basis}
+Let $\Gamma$ be a primitive strongly regular graph with parameters $(n,k,\lambda,\mu)$, adjacency matrix $A$,
+and eigenvalues $k>r>s$, which we assume to be integers. Let $\theta\in\{r,s\}$ have multiplicity $f$, and let
+$E$ be the orthogonal projection onto its eigenspace. Then $E$ is a polynomial in $A$, and
+$\langle p_x,p_y\rangle=(n/f)E_{xy}$ defines unit vectors $p_x\in\mathbb R^f$, one for each vertex, with
+Gram matrix
+\[
+G=I+bA+a(J-I-A),\qquad b=\frac\theta k,\qquad a=-\frac{1+\theta}{n-k-1},
+\]
+and $G^2=(n/f)G$ \cite[\S1.3.5]{BvM}, \cite{DGS}. Let $\Sym_f$ be the space of symmetric $f\times f$ matrices,
+with $\langle X,Y\rangle=\operatorname{tr}(XY)$ and $\dim\Sym_f=f(f+1)/2$, and put $Q_x=p_xp_x^{\mathsf T}$.
+Since $\langle Q_x,Q_y\rangle=\langle p_x,p_y\rangle^2$, the Gram matrix of the $Q_x$ is
+\[
+H=G\circ G=(1-a^2)I+(b^2-a^2)A+a^2J=\frac n{f^2}\bigl(q^0_{\theta\theta}E_0+q^r_{\theta\theta}E_r+q^s_{\theta\theta}E_s\bigr),
+\]
+where the second form is the definition of the Krein parameters, $E_x\circ E_y=\frac1n\sum_zq^z_{xy}E_z$, and
+$q^0_{\theta\theta}=f$. So $H$ has the eigenvalues $h_0=n/f$, $h_r=nq^r_{\theta\theta}/f^2$ and
+$h_s=nq^s_{\theta\theta}/f^2$, with $h_r-h_s=(b^2-a^2)(r-s)$.
 
-Let $\Sym_d$ be the space of real symmetric $d\times d$ matrices, of dimension $d(d+1)/2$, with the inner product
-$\langle X,Y\rangle=\operatorname{tr}(XY)$. For each vertex let $Q_x=p_xp_x^{\mathsf T}$, the orthogonal projection onto
-the line through $p_x$. Then $\langle Q_x,Q_y\rangle=\langle p_x,p_y\rangle^2$, so the Gram matrix of the $Q_x$ is the
-entrywise square of $G$:
-\[ H=G\circ G=I+b^2A+a^2(J-I-A). \]
-Like $G$, $H$ is a combination of $I$, $A$ and $J$. So it acts as a scalar on each of $\langle\one\rangle$, $V_r$, $V_s$,
-with eigenvalues
-\[ h_0=1+b^2k+a^2(n-1-k),\quad h_r=1-a^2+(b^2-a^2)r,\quad h_s=1-a^2+(b^2-a^2)s. \]
-Its inverse is again of this form, $H^{-1}=uI+vA+wJ$, where $u,v,w$ are determined by $u+vr=1/h_r$, $u+vs=1/h_s$ and
-$u+vk+wn=1/h_0$.
-
-\begin{lemma}\label{lem}
-Suppose $n=d(d+1)/2$ and $h_0,h_r,h_s>0$. Let $i\ne j$ be vertices, $\gamma=\langle p_i,p_j\rangle$, and
-$g_x=\langle p_i,p_x\rangle\langle p_j,p_x\rangle$. Then
-\[ u\sum_xg_x^2+v\sum_{x,y}A_{xy}\,g_xg_y+w\Bigl(\frac nd\gamma\Bigr)^2=\frac{1+\gamma^2}2. \]
-\end{lemma}
+\begin{proposition}[Neumaier \cite{Neumaier}, {\cite[2.3.3]{BCN}}]\label{prop:bound}
+If $q^r_{\theta\theta}$ and $q^s_{\theta\theta}$ are nonzero, the $Q_x$ are linearly independent, so
+$n\le f(f+1)/2$. Equality holds if and only if the $Q_x$ form a basis of $\Sym_f$.
+\end{proposition}
 
 \begin{proof}
-$H$ is positive definite, so the $n$ matrices $Q_x$ are linearly independent. As $n=\dim\Sym_d$, they form a basis.
-Write $R=\frac12(p_ip_j^{\mathsf T}+p_jp_i^{\mathsf T})=\sum_xc_xQ_x$. Taking inner products with each $Q_y$ gives
-$g=Hc$, because $\langle Q_y,R\rangle=\langle p_i,p_y\rangle\langle p_j,p_y\rangle=g_y$. Hence
-$\langle R,R\rangle=c^{\mathsf T}Hc=g^{\mathsf T}H^{-1}g$. Directly, $\langle R,R\rangle=(1+\gamma^2)/2$. Finally
-$\sum_xg_x=(G^2)_{ij}=(n/d)\gamma$, which gives the $w$ term.
+By the Krein conditions both parameters are positive, so $H$ is positive definite.
 \end{proof}
 
-\section{Counting, and the contradiction}
+In the general form of \cite[2.3.3]{BCN}, the sum of the multiplicities $f_z$ over the $z$ with
+$q^z_{\theta\theta}\ne0$ is at most $f(f+1)/2$. Equality means that the entrywise products of vectors in the
+$\theta$-eigenspace span $\mathbb R^n$ without redundancy. We now compute what this forces.
 
-Fix a non-adjacent pair $i,j$. Then $\gamma=a$ and $g_i=g_j=a$. Split the remaining vertices into four cells
-$C_0,\dots,C_3$: $x\in C_B$ when bit~0 of $B$ says whether $x\sim i$ and bit~1 whether $x\sim j$. The sizes are
-$(n-2-2k+\mu,\,k-\mu,\,k-\mu,\,\mu)$, and on the cells $g$ takes the values $a^2,ab,ab,b^2$. Let $E_{BC}$ be the number
-of ordered pairs $(x,y)\in C_B\times C_C$ with $x\sim y$. Every $x\in C_B$ has $k-B_0-B_1$ neighbors outside
-$\{i,j\}$, and $\lambda$ or $\mu$ common neighbors with $i$ and with $j$. These twelve linear equations determine the
-symmetric $4\times4$ matrix $E$ up to the single unknown $z=E_{33}$, which is twice the number of edges among the
-common neighbors of $i$ and $j$. Since
-\[ \sum_{x,y}A_{xy}g_xg_y=\sum_{B,C}E_{BC}\,g_Bg_C+2a\sum_B|C_B|\,g_B(B_0+B_1), \]
-Lemma~\ref{lem} becomes one linear equation in $z$. With the exact values
+The case $h_r=h_s$, that is $b=-a$ (note $b\ne a$, since $G$ has rank $f<n-1$), is special: then the $p_x$ span
+equiangular lines, and $n=f(f+1)/2$ is equality in Gerzon's bound \cite{LS}. This happens for $T(8)$, for the
+graph on $276$ vertices from the $276$ equiangular lines in $\mathbb R^{23}$, and for the putative larger
+members of that family ($f=4m^2-4m-1$; the next one, $n=1128$, is marked nonexistent in \cite{table}). We
+exclude this case.
+
+\section{Equality forces the 4-vertex condition}
+
+A strongly regular graph satisfies the \emph{$4$-vertex condition} with constants $(\alpha,\beta)$ if the
+number of edges among the common neighbors of two vertices is $\alpha$ for adjacent and $\beta$ for
+non-adjacent pairs \cite{HH}, \cite{BIK}.
+
+For a pair of distinct vertices $i,j$ write $\varepsilon=A_{ij}$, $\gamma=\langle p_i,p_j\rangle$ (so
+$\gamma=b$ or $a$), $c=\lambda$ or $\mu$ for the number of common neighbors, $\delta=b-a$ and
+$\rho=(1-a)\gamma$. Define $u,v,w$ by $H^{-1}=uI+vA+wJ$, that is,
 \[
-\begin{array}{lcc}
-\toprule
-& (1275,546,281,198) & (1081,594,359,286)\\
-\midrule
-a,\ b & -11/91,\ 29/182 & -13/81,\ 7/54\\
-h_0,\ h_r,\ h_s & 51/2,\ 63699/33124,\ 7803/8281 & 47/2,\ 2491/8748,\ 2209/2187\\
-u,\ v,\ w & \tfrac{3370367}{3248649},\ -\tfrac{57967}{9745947},\ \tfrac{5731}{3248649}
- & \tfrac{130491}{117077},\ \tfrac{3645}{117077},\ -\tfrac{2119}{117077}\\
-\text{equation (up to a nonzero factor)} & 7z-171090=0 & 5z-277266=0\\
-\bottomrule
-\end{array}
+u+vr=1/h_r,\qquad u+vs=1/h_s,\qquad u+vk+wn=1/h_0 ;
 \]
-we get $z=171090/7$ and $z=277266/5$. Neither is an integer, which proves the theorem. In fact every entry of $E$ is
-$\pm z$ plus an integer, so none of the forced cell counts is an integer. Adjacent pairs, treated in
-the same way with $\gamma=g_i=g_j=b$ and cell sizes $(n-2k+\lambda,\,k-1-\lambda,\,k-1-\lambda,\,\lambda)$, force
-$z=322640/7$ and $z=415756/5$: a second, independent contradiction. \qed
+then $v=(1/h_r-1/h_s)/(r-s)\ne0$ when $b\ne-a$. Let $\kappa=(a^2,a\delta,a\delta,\rho,\rho,\delta^2)$ and
+\[
+D=\begin{pmatrix}
+n&k&k&1&1&c\\ k&k&c&0&\varepsilon&c\\ k&c&k&\varepsilon&0&c\\ 1&0&\varepsilon&1&0&0\\ 1&\varepsilon&0&0&1&0\\
+c&c&c&0&0&c\end{pmatrix},\qquad
+M=\begin{pmatrix}
+nk&k^2&k^2&k&k&kc\\ k^2&k\lambda&\xi&k&c&c\lambda\\ k^2&\xi&k\lambda&c&k&c\lambda\\ k&k&c&0&\varepsilon&c\\
+k&c&k&\varepsilon&0&c\\ kc&c\lambda&c\lambda&c&c&0\end{pmatrix},
+\]
+with $\xi=(\lambda-\mu)c+(k-\mu)\varepsilon+\mu k$. Put $S=\kappa^{\mathsf T}D\kappa$ and
+$T_0=\kappa^{\mathsf T}M\kappa$.
 
-\paragraph{Remarks.}
-If $n=d(d+1)/2$, $H$ is positive definite and $h_r\ne h_s$, then $v\ne0$, the coefficient of $z$ in the lemma is
-nonzero, and every graph with these parameters satisfies the $4$-vertex condition of Hestenes and Higman~\cite{HH}.
-The hypothesis $h_r\ne h_s$ is needed: $T(8)$ has $n=28=7\cdot8/2$ and $H$ positive definite, but $h_r=h_s$, and the
-Chang graphs with the same parameters do not satisfy the $4$-vertex condition (common neighborhoods of adjacent pairs
-carry $8$, $9$ or $10$ edges). For our two parameter sets, the number of edges among the common neighbors of $x,y$
-would be a constant $\alpha$ for
-adjacent and $\beta$ for non-adjacent pairs, namely half the forced values of $z$. They satisfy Sims' relation
-$k(\binom\lambda2-\alpha)=\beta(n-k-1)$~\cite[Prop.~8.16.1]{BvM}, with both sides equal to $8896680$ and $67375638/5$.
-The contradiction is that $\alpha$ and $\beta$ are not integers. The bound $n\le\dim\Sym_d$ for linearly independent
-projectors is the same mechanism as the absolute bound $n\le d(d+3)/2$~\cite{DGS}, \cite{CGS}, \cite[\S1.3.7]{BvM}.
-The same computation excludes $\mathrm{srg}(351,140,73,44)$, where $n=26\cdot27/2$ and $\alpha=8241/5$,
-$\beta=3266/5$; this parameter set was excluded earlier by Liao and Yu with a multipoint semidefinite
-bound~\cite{LY}, and the argument here gives a short proof that can be checked by hand. For
-$\mathrm{srg}(703,182,81,35)$, also with $n=d(d+1)/2$, the forced values are integers and the method gives nothing.
-For $n<d(d+1)/2$ the computation gives only Bessel's inequality $\langle R,R\rangle\ge g^{\mathsf T}H^{-1}g$. The program
-\texttt{verify.py} (Python standard library, exact arithmetic) checks every number above, and checks the cell equations
-and Lemma~\ref{lem} on all $5988$ vertex pairs of the triangular graphs $T(5),\dots,T(12)$, which also have
-$n=d(d+1)/2$ (for $T(8)$, where $h_r=h_s$, this checks the identity but not a forced value of $z$). Both parameter sets were listed as open in Brouwer's table~\cite{table} on 19 November 2026.
+\begin{theorem}\label{thm:main}
+Suppose $n=f(f+1)/2$, $q^r_{\theta\theta}q^s_{\theta\theta}\ne0$ and $b\ne-a$. Then $\Gamma$ satisfies the
+$4$-vertex condition. For every pair $i,j$ the number $e_{ij}$ of edges among the common neighbors of $i$ and
+$j$ is
+\[
+2e_{ij}=\frac1{\delta^4}\Bigl(\frac1v\Bigl(\frac{1+\gamma^2}2-uS-w\Bigl(\frac nf\gamma\Bigr)^2\Bigr)-T_0\Bigr),
+\]
+which depends only on the parameters and on whether $i\sim j$. Thus $\alpha$ is this value with
+$(\varepsilon,\gamma,c)=(1,b,\lambda)$, and $\beta$ the value with $(\varepsilon,\gamma,c)=(0,a,\mu)$.
+\end{theorem}
 
-\paragraph{Use of AI.} The proof was found by GPT 6.1 Sol (OpenAI), an AI research agent working on the author's project.
-It was independently re-derived and audited, and the verification program was written, by Claude Opus 5.5
-(Anthropic). The author is responsible for the content.
+\begin{proof}
+By Proposition~\ref{prop:bound} the $Q_x$ form a basis of $\Sym_f$. Expand
+$R=\frac12(p_ip_j^{\mathsf T}+p_jp_i^{\mathsf T})=\sum_xc_xQ_x$. Taking inner products with $Q_y$ gives
+$g=Hc$, where $g_y=\langle Q_y,R\rangle=\langle p_i,p_y\rangle\langle p_j,p_y\rangle$. Hence
+\[
+\frac{1+\gamma^2}2=\langle R,R\rangle=c^{\mathsf T}Hc=g^{\mathsf T}H^{-1}g
+=u\,g^{\mathsf T}g+v\,g^{\mathsf T}Ag+w(\one^{\mathsf T}g)^2 ,
+\]
+and $\one^{\mathsf T}g=(G^2)_{ij}=(n/f)\gamma$. It remains to express $g^{\mathsf T}g$ and $g^{\mathsf T}Ag$.
 
-\paragraph{Acknowledgment.} We thank A. Kova\v{l} for checking the whole argument independently with his own exact
-computations, and for contributing to the remarks above: the need for the hypothesis $h_r\ne h_s$, the case
-$\mathrm{srg}(351,140,73,44)$, and the observation that every forced cell count is non-integral.
+Let $u_i=Ae_i$ (the neighbors of $i$) and $w_{ij}=u_i\circ u_j$ (the common neighbors). Since
+$\langle p_i,p_y\rangle=a+\delta A_{iy}+(1-a)\delta_{iy}$, and using $u_i\circ e_j=\varepsilon e_j$,
+$u_i\circ e_i=0$, $e_i\circ e_j=0$,
+\[
+g=a^2\one+a\delta(u_i+u_j)+\rho(e_i+e_j)+\delta^2w_{ij}.
+\]
+The entries of $D$ are the inner products of the six vectors $\one,u_i,u_j,e_i,e_j,w_{ij}$, and those of $M$
+are the values of $x^{\mathsf T}Ay$, except the last diagonal entry $w_{ij}^{\mathsf T}Aw_{ij}=2e_{ij}$. They
+are standard counts: for example $u_i^{\mathsf T}Au_j=(A^3)_{ij}=\xi$ by
+$A^3=(\lambda-\mu)A^2+(k-\mu)A+\mu kJ$, and $u_i^{\mathsf T}Aw_{ij}=c\lambda$ because each common neighbor of
+$i$ and $j$ has $\lambda$ neighbors in common with $i$. Hence $g^{\mathsf T}g=S$ and
+$g^{\mathsf T}Ag=T_0+2\delta^4e_{ij}$. Substituting and dividing by $v\delta^4\ne0$ gives the formula.
+\end{proof}
+
+\begin{corollary}[feasibility condition]\label{cor:feas}
+Under the hypotheses of Theorem~\ref{thm:main}, $\alpha$ and $\beta$ are integers with
+$0\le\alpha\le\binom\lambda2$ and $0\le\beta\le\binom\mu2$, and $k\alpha\equiv0\pmod 3$ and
+$nk\alpha\equiv0\pmod{12}$.
+\end{corollary}
+
+\begin{proof}
+In the local graph $\Gamma(x)$, the neighbors of a vertex $y$ are $\Gamma(x)\cap\Gamma(y)$, which spans
+$\alpha$ edges. So every vertex of $\Gamma(x)$ lies in $\alpha$ triangles of $\Gamma(x)$, which therefore has
+$k\alpha/3$ triangles, and $\Gamma$ has $nk\alpha/12$ cliques of size $4$.
+\end{proof}
+
+In every case we checked, the forced values satisfy Sims' relation
+$k\bigl(\binom\lambda2-\alpha\bigr)=\beta(n-k-1)$ \cite[Prop.~2.1]{BIK}, so that relation gives nothing new.
+The hypothesis $b\ne-a$ is needed: $T(8)$ has $b=-a$, and the Chang graphs, with the same parameters, do not
+satisfy the $4$-vertex condition. As a control, the formula gives $(\alpha,\beta)=(90,432)$ for
+$(253,112,36,60)$ with $\theta=-26$, and these are the actual values in the graph on the blocks of
+$S(4,7,23)$ (blocks adjacent when they meet in one point).
+
+\section{An infinite family}
+
+For $t\ge1$ let
+\[
+P(t)=\bigl((2t^2+2t-1)(4t^2+4t-1),\ 2t^3(2t+3),\ t(2t^3+t^2-2t+2),\ t^2(t+1)(2t+1)\bigr).
+\]
+Its eigenvalues are $r=t$ and $s=-t(2t^2+3t-1)$, and $s$ has multiplicity $f=2(2t^2+2t-1)$, so
+$n=f(f+1)/2$. The set $P(t)$ is feasible for every $t\ge1$: the multiplicities are integers, the two Krein
+conditions hold with slacks $t^2(t+1)(4t^2+6t-1)$ and
+$t^2(2t+1)(8t^7+32t^6+30t^5-18t^4-25t^3+4t^2+t-1)$, and the absolute bound holds. Here $P(1)$ is the complement
+of $T(7)$, $P(2)=(253,112,36,60)$ is the graph on the blocks of $S(4,7,23)$, $P(3)=(1081,486,177,252)$ is the
+complement of an open entry of Brouwer's table \cite{table}, and $P(4)=(3081,1408,552,720)$.
+
+\begin{theorem}\label{thm:family}
+There is no strongly regular graph with parameters $P(t)$ for $t\ge3$.
+\end{theorem}
+
+\begin{proof}
+Take $\theta=s$. Then
+\[
+h_r=\frac{(t+1)(4t^2+4t-1)^2}{4t^3(2t+3)^2},\qquad h_s=\frac{(4t^2+4t-1)(4t^2+6t-1)}{4t^3(2t+3)^2},
+\]
+and $h_r-h_s=(2t-1)(4t^2+4t-1)/\bigl(4t^2(2t+3)\bigr)\ne0$,
+so the hypotheses of Theorem~\ref{thm:main} hold. Substituting $P(t)$ into it (a direct computation,
+checked by \texttt{verify.py} for $t\le300$) gives
+\[
+\alpha=\frac{t^2(t-1)(t^2+t-1)(4t^4-4t^3-5t^2+12t-9)}{2(2t-1)},\qquad
+\beta=\frac{t^3(t+1)(4t^5-5t^3+5t^2+t-2)}{2(2t-1)}.
+\]
+Let $N(t)=t^3(t+1)(4t^5-5t^3+5t^2+t-2)$, the numerator of $\beta$. Then $2^9N(t)$ is a polynomial in $2t$ with
+integer coefficients, so modulo $2t-1$ it is congruent to $2^9N(\tfrac12)=-72$. If $\beta$ is an integer, then
+$2t-1$ divides $N(t)$, hence $72$, hence $9$, so $t\in\{1,2,5\}$. For $t=5$ we get
+$(n,k,\lambda,\mu)=(7021,3250,1335,1650)$ and $\alpha=310300$, and $k\alpha\equiv1\pmod 3$, contradicting
+Corollary~\ref{cor:feas}.
+\end{proof}
+
+\section{All parameter sets meeting the bound}
+
+We listed all feasible parameter sets (integral eigenvalues and multiplicities, Krein conditions, absolute
+bound) with an eigenvalue of multiplicity $f\le1750$ and $n=f(f+1)/2$, that is $n\le1532125$, up to
+complementation. Apart from the triangular graphs $T(f+1)$ and the complements of $T(5)$, $T(6)$, $T(7)$, all
+of which satisfy Corollary~\ref{cor:feas}, there are $289$. Of these, $19$ have $b=-a$ (the equiangular family
+of \S1). Of the remaining $270$, Corollary~\ref{cor:feas} excludes $240$: $233$ because $\alpha$ or $\beta$ is
+not an integer and $7$ because $3\nmid k\alpha$. Of the $30$ that pass, only $(253,112,36,60)$ and
+$(5671,1638,645,403)$ have $n\le10^4$.
+
+Within Brouwer's table ($n\le1300$) the non-triangular parameter sets meeting the bound are the following.
+\begin{center}
+\begin{tabular}{lrrrrl}
+\toprule
+$(n,k,\lambda,\mu)$ & $\theta$ & $f$ & $\alpha$ & $\beta$ & outcome\\
+\midrule
+$(253,112,36,60)$ & $-26$ & $22$ & $90$ & $432$ & exists; values confirmed\\
+$(276,135,78,54)$ & $27$ & $23$ & -- & -- & $b=-a$; exists\\
+$(351,140,73,44)$ & $32$ & $26$ & $8241/5$ & $3266/5$ & excluded (also \cite{LY})\\
+$(703,182,81,35)$ & $49$ & $37$ & $2120$ & $392$ & excluded by $3\nmid k\alpha$ (also \cite{LY})\\
+$(1081,594,359,286)$ & $77$ & $46$ & $207878/5$ & $138633/5$ & excluded (complement of $P(3)$)\\
+$(1128,560,316,240)$ & $80$ & $47$ & -- & -- & $b=-a$; nonexistent in \cite{table}\\
+$(1275,546,281,198)$ & $87$ & $50$ & $161320/7$ & $85545/7$ & excluded\\
+\bottomrule
+\end{tabular}
+\end{center}
+Here $f$ is the multiplicity of $\theta$, and each graph is listed in the orientation of \cite{table}. The rows
+$1081$ and $1275$ were open on 19 November 2026. The earlier version of this note excluded them by the special
+case of Theorem~\ref{thm:main} computed for these two parameter sets.
+
+The program \texttt{verify.py} (Python standard library, exact arithmetic) checks every statement above. It
+recomputes $\alpha$ and $\beta$ for every census entry both from Theorem~\ref{thm:main} and, independently,
+from the twelve linear equations for the edge counts between the four cells $\Gamma(i)\cap\Gamma(j)$,
+$\Gamma(i)\setminus\Gamma(j)$, $\Gamma(j)\setminus\Gamma(i)$ and the rest. It checks the family $P(t)$ for
+$t\le300$, the census, and the values of $e_{ij}$ on all vertex pairs of $T(5),\dots,T(12)$ and of the
+$253$-vertex graph.
+
+\paragraph{Use of AI.} The special case for $n=1081,1275$ was found by GPT 6.1 Sol (OpenAI), an AI research
+agent working on the author's project, and audited by Claude Opus 5.5 (Anthropic). Following a suggestion of
+A.~E. Brouwer, the general form (Theorem~\ref{thm:main}, Corollary~\ref{cor:feas}), the family $P(t)$, the census
+and the verification program were produced by Claude Opus 5.5. The author is responsible for the content.
+
+\paragraph{Acknowledgments.} We thank A.~E. Brouwer for pointing out Neumaier's bound and for asking for a
+condition covering all parameter sets meeting it, and A.~Kova\v{l} for checking the earlier version
+independently and for contributing the role of the hypothesis $b\ne-a$, the case $(351,140,73,44)$, and the
+observation that all forced cell counts are non-integral.
 
 \begin{thebibliography}{9}\small
+\bibitem{BIK} A.~E. Brouwer, F. Ihringer and W.~M. Kantor, Strongly regular graphs satisfying the 4-vertex
+condition, \emph{Combinatorica} 43 (2023), 257--276.
+\bibitem{BCN} A.~E. Brouwer, A.~M. Cohen and A. Neumaier, \emph{Distance-Regular Graphs}, Springer, 1989.
 \bibitem{BvM} A.~E. Brouwer and H. Van Maldeghem, \emph{Strongly Regular Graphs}, Encyclopedia of Mathematics and
 its Applications 182, Cambridge University Press, 2022.
 \bibitem{table} A.~E. Brouwer, \emph{Parameters of strongly regular graphs},
 \url{https://aeb.win.tue.nl/graphs/srg/srgtab.html}, accessed 19 November 2026.
-\bibitem{CGS} P.~J. Cameron, J.~M. Goethals and J.~J. Seidel, Strongly regular graphs having strongly regular
-subconstituents, \emph{J. Algebra} 55 (1978), 257--280.
 \bibitem{DGS} P. Delsarte, J.~M. Goethals and J.~J. Seidel, Spherical codes and designs, \emph{Geom. Dedicata} 6
 (1977), 363--388.
-\bibitem{LY} Z.-Q. Liao and W.-H. Yu, Nonexistence of strongly regular graphs via multipoint spherical
-semidefinite bounds, preprint, arXiv:2609.37901, 2026.
 \bibitem{HH} M.~D. Hestenes and D.~G. Higman, Rank 3 groups and strongly regular graphs, in: \emph{Computers in
 Algebra and Number Theory}, SIAM-AMS Proc. IV, Amer. Math. Soc., Providence, RI, 1971, 141--159.
+\bibitem{LS} P.~W.~H. Lemmens and J.~J. Seidel, Equiangular lines, \emph{J. Algebra} 24 (1973), 494--512.
+\bibitem{LY} Z.-Q. Liao and W.-H. Yu, Nonexistence of strongly regular graphs via multipoint spherical
+semidefinite bounds, preprint, arXiv:2609.37901, 2026.
+\bibitem{Neumaier} A. Neumaier, New inequalities for the parameters of an association scheme, in:
+\emph{Combinatorics and Graph Theory (Calcutta, 1980)}, Lecture Notes in Math. 885, Springer, 1981, 365--367.
 \end{thebibliography}
 \end{document}
