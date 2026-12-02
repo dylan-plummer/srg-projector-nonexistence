@@ -1,0 +1,11 @@
+{
+  "title": "Strongly regular graphs meeting the bound n <= f(f+1)/2",
+  "upload_type": "publication",
+  "publication_type": "preprint",
+  "description": "Note and verification script: equality in the absolute bound n <= f(f+1)/2 forces the 4-vertex condition with explicit constants; their integrality excludes an infinite family and the open parameter sets (1275,546,281,198) and (1081,594,359,286).",
+  "creators": [
+    {"name": "Plummer, Dylan", "affiliation": "Case Western Reserve University School of Medicine, Cleveland, Ohio, USA", "orcid": "0000-0002-8901-5369"}
+  ],
+  "keywords": ["strongly regular graph", "absolute bound", "4-vertex condition", "nonexistence"],
+  "license": "cc-by-4.0"
+}
